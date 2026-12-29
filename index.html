@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chennimalai Tourist Guide</title>
+<meta name="claude:search" content="A tourist guide to Chennimalai, a hill temple and handloom town in Erode district. Visitors can browse places by category and read travel tips, in a warm saffron and green design.">
+<style>
+:root{--bg:#fdf8f0;--card:#fff;--tx:#2b211a;--mu:#6d5f52;--ac:#b4470f;--gr:#1f5c45;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171310;--card:#231d18;--tx:#f3eadf;--mu:#b9aa9b;--ac:#f0904f;--gr:#7ccaa8;--on:#171310}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171310;--card:#231d18;--tx:#f3eadf;--mu:#b9aa9b;--ac:#f0904f;--gr:#7ccaa8;--on:#171310}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,sans-serif}
+header{background:var(--ac);color:var(--on);padding:56px 20px;text-align:center}
+h1{font-size:clamp(2rem,8vw,3.4rem);margin:0}
+main{max-width:900px;margin:auto;padding:16px}
+h2{color:var(--gr);margin-top:36px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border-radius:14px;padding:18px;border-top:4px solid var(--ac)}
+.card h3{margin:0 0 6px}.card p{margin:0 0 8px;color:var(--mu)}
+button,a.b{font:inherit;border:1px solid var(--ac);background:none;color:var(--ac);border-radius:20px;padding:5px 14px;margin:0 6px 10px 0;cursor:pointer;text-decoration:none;display:inline-block}
+button.on{background:var(--ac);color:var(--on)}
+footer{text-align:center;color:var(--mu);padding:30px 16px}
+</style>
+</head>
+<body>
+<header>
+<h1>⛰️ Chennimalai</h1>
+<p>சென்னிமலை · The Handloom Town of Erode District</p>
+</header>
+<main>
+<h2>About the town</h2>
+<p>Chennimalai means “chief hill”. It is a temple town known for the hilltop Murugan temple and for its handloom weaving, especially bed sheets and furnishing fabrics. It is about 30 km from Erode.</p>
+
+<h2>Places to visit</h2>
+<div id="f"><button class="on" data-c="all">All</button><button data-c="temple">Temples</button><button data-c="nature">Nature</button><button data-c="culture">Culture &amp; history</button></div>
+<div class="grid" id="g"></div>
+
+<h2>How to reach</h2>
+<div class="grid">
+<div class="card"><h3>🚌 Road</h3><p>Buses run via Erode and Perundurai. Perundurai is about 12 km away.</p></div>
+<div class="card"><h3>🚆 Rail</h3><p>Erode Junction is the main station. Continue by bus or taxi.</p></div>
+<div class="card"><h3>✈️ Air</h3><p>Coimbatore is the nearest major airport.</p></div>
+</div>
+
+<h2>Travel tips</h2>
+<ul>
+<li>October to March is the most comfortable season.</li>
+<li>Climbing the steps? Start early morning and carry water.</li>
+<li>Dress modestly at temples.</li>
+<li>Check temple and site timings locally before you go.</li>
+<li>Buy handlooms from weavers’ co-operative societies.</li>
+</ul>
+</main>
+<footer>Made with ❤️ for our ooru, Chennimalai</footer>
+<script>
+const P=[
+["temple","Chennimalai Murugan Temple","The town’s landmark, on top of the hill. Climb the 1,000+ steps or go by road, and enjoy the view. The temple is linked with Kanda Sashti Kavasam."],
+["temple","Kailasanathar Temple","A Shiva temple at the foot of the hill, near the start of the climb."],
+["culture","Handloom weaving","See the weaving tradition and shop for bed sheets and textiles."],
+["culture","Kodumanal","An archaeological site near Chennimalai, known for ancient bead-making and iron-working finds."],
+["nature","Vellode Bird Sanctuary","A lake sanctuary for birdwatching, a good half-day trip."],
+["nature","Kodiveri Dam","A popular picnic spot with a waterfall-like flow, near Gobichettipalayam."],
+["temple","Thindal Murugan Temple","A small hill temple near Erode city."],
+["temple","Bhavani Sangameshwarar Temple","A historic temple at the meeting point of rivers in Bhavani."]];
+const g=document.getElementById('g');
+function show(c){g.innerHTML=P.filter(p=>c=='all'||p[0]==c).map(p=>`<div class="card"><h3>${p[1]}</h3><p>${p[2]}</p><a class="b" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p[1]+' Erode')}">📍 Map</a></div>`).join('')}
+document.getElementById('f').onclick=e=>{const c=e.target.dataset.c;if(!c)return;document.querySelectorAll('#f button').forEach(b=>b.classList.toggle('on',b==e.target));show(c)};
+show('all');
+</script>
+</body>
+</html>
